@@ -1,0 +1,32 @@
+<h1>Products</h1>
+<!-- Search -->
+<form method="GET">
+    <input type="text" name="search" placeholder="Search" value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+<a href="{% url 'add_product' %}">Add Product</a>
+<a href="{% url 'cart' %}">Go to Cart</a>
+
+<ul>
+{% for product in products %}
+    <li>
+        {{ product.name }} - ₹{{ product.price }}
+        {% if product.image %}
+            <img src="{{ product.image.url }}" width="50">
+        {% endif %}
+
+        <!-- Add to Cart -->
+        <form action="{% url 'add_to_cart' %}" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <button type="submit">Add to Cart</button>
+        </form>
+
+        <a href="{% url 'edit_product' product.pk %}">Edit</a>
+        <a href="{% url 'delete_product' product.pk %}">Delete</a>
+    </li>
+{% empty %}
+    <li>No products found.</li>
+{% endfor %}
+</ul>

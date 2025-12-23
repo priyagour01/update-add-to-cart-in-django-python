@@ -1,0 +1,33 @@
+<h1>Your Cart</h1>
+
+{% if cart %}
+<ul>
+{% for key, item in cart.items %}
+    <li>
+        {{ item.name }} - ₹{{ item.price }} x {{ item.qty }}
+
+        <!-- Update Quantity -->
+        <form action="{% url 'update_quantity' %}" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ key }}">
+            <button name="action" value="increase">+</button>
+            <button name="action" value="decrease">-</button>
+        </form>
+
+        <!-- Remove -->
+        <form action="{% url 'remove_from_cart' %}" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ key }}">
+            <button type="submit">Remove</button>
+        </form>
+    </li>
+{% endfor %}
+</ul>
+
+<p>Total: ₹{{ total }}</p>
+<a href="{% url 'products' %}">Continue Shopping</a>
+
+{% else %}
+<p>Your cart is empty.</p>
+<a href="{% url 'products' %}">Go Shopping</a>
+{% endif %}
